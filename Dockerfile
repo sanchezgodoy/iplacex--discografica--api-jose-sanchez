@@ -19,13 +19,14 @@ RUN gradle build --no-daemon
 
 #STAGE 2: Runtime
 
-FROM openjdk:21-jre-slim
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-
+# Copia el JAR generado desde el stage anterior
 COPY --from=builder /app/build/libs/*.jar discografia.jar
 
+# Expone el puerto 443 (asignado por el profesor)
 EXPOSE 443
 
-
+# Comando por defecto para ejecutar la aplicación Spring Boot
 CMD ["java", "-jar", "discografia.jar"]
